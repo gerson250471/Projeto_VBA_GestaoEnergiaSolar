@@ -1,0 +1,26 @@
+# Arquivos temporários do Excel/Office
+~$*
+*.tmp
+*.~*
+
+# Arquivos de Lock
+*.lock
+*.laccdb
+
+# Pastas de cache e auto-recuperação
+/backup/
+/temp/
+
+# Arquivos de configuração de usuário/IDE
+.vs/
+.vscode/
+*.user
+
+# Opcional: Se usar Exportação de código (VBA-Git)
+# Ignore o .xlsm e rastreie apenas os arquivos .bas, .cls, .frm
+SISTEMA GERAÇAO _V01 260327 1354.xlsm
+.xlsm
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
