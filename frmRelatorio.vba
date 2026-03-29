@@ -4,7 +4,7 @@ Public CodUCfrm     As String
 
 Private Sub btGerar_Click()
     'R E L A T Ó R I O   F I N A N C E I R O
-    Dim Dt1, Dt2, A, Qt As Long
+    Dim DT1, DT2, A, Qt As Long
     Dim L, Laux, Lrel   As Long
     Dim Lst()           As Variant
     Dim Dt3             As String
@@ -40,12 +40,12 @@ Private Sub btGerar_Click()
     Next A
     
     L = P0.Cells(P0.Rows.Count, "A").End(xlUp).Row
-    Dt1 = CLng(Left(cbPeriodoRelatorio, 4))
-    Dt2 = CLng(Right(cbPeriodoRelatorio, 2))
+    DT1 = CLng(Left(cbPeriodoRelatorio, 4))
+    DT2 = CLng(Right(cbPeriodoRelatorio, 2))
     QtRel = Qt
     For A = 0 To QtRel
         For B = L To 2 Step -1
-            If P0.Cells(B, "A") = Dt1 And P0.Cells(B, "B") = Dt2 And P0.Cells(B, "D") = Lst(A, 1) Then
+            If P0.Cells(B, "A") = DT1 And P0.Cells(B, "B") = DT2 And P0.Cells(B, "D") = Lst(A, 1) Then
                 'CRÉDITO GERADO
                 Lst(A, 4) = P0.Cells(B, "M")
                 'VALOR KWH
@@ -303,7 +303,7 @@ End Sub
 
 Private Sub btRelatorioParticular_Click()
     On Error GoTo Erro
-    Dim Dt1, Dt2, Dt3, Dt4  As Integer
+    Dim DT1, DT2, Dt3, Dt4  As Integer
     Dim L, Laux, Lrel       As Long
     Dim A, B                As Long
     Dim UC, UC1             As String
@@ -328,14 +328,14 @@ Private Sub btRelatorioParticular_Click()
     
     'Encontrar o Mes de Geração
     L = P4.Cells(P4.Rows.Count, "A").End(xlUp).Row
-    Dt1 = CInt(Left(cbPeriodoRelatorio, 4))
-    Dt2 = CInt(Right(cbPeriodoRelatorio, 2))
+    DT1 = CInt(Left(cbPeriodoRelatorio, 4))
+    DT2 = CInt(Right(cbPeriodoRelatorio, 2))
     UC = 63120940
     For A = 2 To L
         Dt3 = P4.Cells(A, "A")
         Dt4 = P4.Cells(A, "B")
         UC1 = P4.Cells(A, "C")
-        If Dt1 = Dt3 And Dt2 = Dt4 And UC = UC1 Then
+        If DT1 = Dt3 And DT2 = Dt4 And UC = UC1 Then
             P9.Cells(Laux, "B") = "Descrição : " & P4.Cells(A, "D")
             P9.Cells(Laux, "E") = "Geração do Mês : "
             P9.Cells(Laux, "G") = P4.Cells(A, "E")
@@ -378,7 +378,7 @@ Private Sub btRelatorioParticular_Click()
         Dt3 = P0.Cells(A, "A")
         Dt4 = P0.Cells(A, "B")
         UC1 = P0.Cells(A, "H")
-        If Dt1 = Dt3 And Dt2 = Dt4 And UC = UC1 Then
+        If DT1 = Dt3 And DT2 = Dt4 And UC = UC1 Then
             'Residência
             P9.Cells(Laux, "B") = P0.Cells(A, "F")
             'Vencimento
@@ -448,7 +448,7 @@ End Sub
 
 Private Sub btRelatorioRepasse_Click()
         'R E L A T Ó R I O   F I N A N C E I R O
-    Dim Dt1, Dt2, A, Qt As Long
+    Dim DT1, DT2, A, Qt As Long
     Dim L, Laux, Lrel   As Long
     Dim Lst()           As Variant
     Dim Dt3             As String
@@ -494,12 +494,12 @@ Private Sub btRelatorioRepasse_Click()
     Next A
     
     L = P0.Cells(P0.Rows.Count, "A").End(xlUp).Row
-    Dt1 = CLng(Left(cbPeriodoRelatorio, 4))
-    Dt2 = CLng(Right(cbPeriodoRelatorio, 2))
+    DT1 = CLng(Left(cbPeriodoRelatorio, 4))
+    DT2 = CLng(Right(cbPeriodoRelatorio, 2))
     QtRel = Qt
     For A = 0 To QtRel
         For B = L To 2 Step -1
-            If P0.Cells(B, "A") = Dt1 And P0.Cells(B, "B") = Dt2 And P0.Cells(B, "D") = Lst(A, 1) Then
+            If P0.Cells(B, "A") = DT1 And P0.Cells(B, "B") = DT2 And P0.Cells(B, "D") = Lst(A, 1) Then
                 'CRÉDITO GERADO
                 Lst(A, 4) = P0.Cells(B, "M")
                 'VALOR KWH
@@ -756,6 +756,8 @@ Private Sub btRelatorioRepasse_Click()
 End Sub
 
 Private Sub btSair_Click()
+    P1.btRelatorio.BackColor = &H8000000F
+    P1.btRelatorio.ForeColor = RGB(0, 0, 0)
     Unload Me
 End Sub
 
@@ -773,6 +775,19 @@ Private Sub UserForm_Initialize()
     
     cbPeriodoRelatorio = P5.Cells(2, 1)
     
-    Exit Sub
+    P1.btRelatorio.BackColor = RGB(0, 0, 240)
+    P1.btRelatorio.ForeColor = vbWhite
+    
+    Me.StartUpPosition = 0 ' Define como manual
+    Me.Top = 130 ' Distância do topo
+    Me.Left = 180 ' Distância da esquerda
       
 End Sub
+
+Private Sub UserForm_QueryClose(Cancel As Integer, CloseMode As Integer)
+    If CloseMode = vbFormControlMenu Then
+        P1.btRelatorio.BackColor = &H8000000F
+        P1.btRelatorio.ForeColor = RGB(0, 0, 0)
+    End If
+End Sub
+

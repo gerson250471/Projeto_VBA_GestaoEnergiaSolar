@@ -91,6 +91,8 @@ Private Sub btRemover_Click()
 End Sub
 
 Private Sub btSair_Click()
+    P1.btUnidadeConsumidora.BackColor = &H8000000F
+    P1.btUnidadeConsumidora.ForeColor = vbBlack
     Unload Me
 End Sub
 
@@ -346,6 +348,14 @@ Private Sub UserForm_Initialize()
     
     btRemover.Enabled = False
     Enc = False
+    
+    P1.btUnidadeConsumidora.BackColor = RGB(0, 0, 240)
+    P1.btUnidadeConsumidora.ForeColor = vbWhite
+    
+    Me.StartUpPosition = 0 ' Define como manual
+    Me.Top = 130 ' Distância do topo
+    Me.Left = 180 ' Distância da esquerda
+    
 End Sub
 
 Private Sub AdcionarDados(Nlinha)
@@ -365,7 +375,7 @@ Private Sub AdcionarDados(Nlinha)
     'COD UG
     P6.Range("E" & L) = CDbl(cbUnidadeGeradora)
     'QT MD
-    If txtNQuantMes = "" Then
+    If txtNQuantMes = "" Or txtNQuantMes = "0" Then
         P6.Range("F" & L) = 0
       Else
         P6.Range("F" & L) = CDbl(txtNQuantMes)
@@ -387,6 +397,15 @@ Private Sub AdcionarDados(Nlinha)
     P6.Range("K" & L) = Trim(RT_STATUS)
     'USINA
     P6.Range("L" & L) = Trim(cbUnidadeGeradora.Column(4))
-    
+    'KWH
+    P6.Range("M" & L) = CDbl(txtKwh)
     MediaConsumo
 End Sub
+
+Private Sub UserForm_QueryClose(Cancel As Integer, CloseMode As Integer)
+    If CloseMode = vbFormControlMenu Then
+        P1.btUnidadeConsumidora.BackColor = &H8000000F
+        P1.btUnidadeConsumidora.ForeColor = RGB(0, 0, 0)
+    End If
+End Sub
+

@@ -6,6 +6,8 @@ Public EndLv            As Long
 Private Coluna          As Integer
 
 Private Sub btSair_Click()
+    P1.btProducao.BackColor = &H8000000F
+    P1.btProducao.ForeColor = RGB(0, 0, 0)
     Unload Me
 End Sub
 
@@ -188,7 +190,7 @@ Private Sub txtAnoMes_KeyPress(ByVal KeyAscii As MSForms.ReturnInteger)
 End Sub
 
 Private Sub UserForm_Initialize()
-    Dim Dt1, Dt2, Dt3, Dt4  As Integer
+    Dim DT1, DT2, Dt3, Dt4  As Integer
     Dim Per, Per1           As String
     Dim Laux                As Long
     Dim Valor_kvh           As Double
@@ -215,6 +217,13 @@ Private Sub UserForm_Initialize()
 
    lvUnidadeGeradora.ListItems.Clear
    MontarHistorico
+    
+    P1.btProducao.BackColor = RGB(0, 0, 240)
+    P1.btProducao.ForeColor = vbWhite
+    
+    Me.StartUpPosition = 0 ' Define como manual
+    Me.Top = 130 ' Distância do topo
+    Me.Left = 180 ' Distância da esquerda
     
 End Sub
 
@@ -246,14 +255,14 @@ End Sub
 
 Private Sub CarregarListaUnidadeGeradoraHistorico(Vdt1, Vdt2)
     On Error GoTo Erro
-    Dim Dt1, Dt2 As Integer
-    Dt1 = Vdt1
-    Dt2 = Vdt2
+    Dim DT1, DT2 As Integer
+    DT1 = Vdt1
+    DT2 = Vdt2
     
     L = P4.Cells(P4.Rows.Count, 1).End(xlUp).Row
     lvUnidadeGeradora.ListItems.Clear
     For A = 2 To L
-        If P4.Cells(A, "A") = Dt1 And P4.Cells(A, "B") = Dt2 Then
+        If P4.Cells(A, "A") = DT1 And P4.Cells(A, "B") = DT2 Then
             With lvUnidadeGeradora
                 ' Unidade Geradora
                 Set Lst = lvUnidadeGeradora.ListItems.Add(Text:=P4.Cells(A, "D"))
@@ -281,6 +290,8 @@ Private Sub MontarHistorico()
     Dim Per, Per1   As String
     Dim Valor_kwh   As Double
     Dim Cred_KWH    As Double
+    Dim Qtd         As Integer
+    Dim DT1, DT2    As Integer
     
     'INICIAR AS VARIÁVEIS
     Valor_kwh = 0
@@ -292,29 +303,24 @@ Private Sub MontarHistorico()
     L = P4.Cells(P4.Rows.Count, 1).End(xlUp).Row
     Laux = 3
     For A = 2 To L
-        If A = 2 Then
-            Per = P4.Cells(A, "A") & "/" & Format(P4.Cells(A, "B"), "00")
+        Per = P4.Cells(A, "A") & "/" & Format(P4.Cells(A, "B"), "00")
+        DT1 = P4.Cells(A, "A")
+        DT2 = P4.Cells(A, "B")
+        
+        Qtd = WorksheetFunction.CountIf(P5.Range("C:C"), Per)
+        If Qtd = 0 Then
+            'PERÍODO
             P5.Cells(Laux, "C") = Per
-            Valor_kwh = P4.Cells(A, "E")
-            Cred_KWH = P4.Cells(A, "F")
+            'GERAÇÃO
+            P5.Cells(Laux, "D") = WorksheetFunction.SumIfs(P4.Range("E:E"), P4.Range("A:A"), DT1, P4.Range("B:B"), DT2)
+            'CRÉDITO
+            P5.Cells(Laux, "E") = WorksheetFunction.SumIfs(P4.Range("F:F"), P4.Range("A:A"), DT1, P4.Range("B:B"), DT2)
+            P5.Range(P5.Cells(Laux, "D"), P5.Cells(Laux, "E")).NumberFormat = "#,##0.00"
+            Laux = Laux + 1
           Else
-            Per1 = P4.Cells(A, 1) & "/" & Format(P4.Cells(A, 2), "00")
-            If Per = Per1 Then
-                Valor_kwh = Valor_kwh + P4.Cells(A, "E")
-                Cred_KWH = Cred_KWH + P4.Cells(A, "F")
-              Else
-                P5.Cells(Laux, "D") = Valor_kwh
-                P5.Cells(Laux, "E") = Cred_KWH
-                Laux = Laux + 1
-                Per = Per1
-                P5.Cells(Laux, "C") = Per
-                Valor_kwh = P4.Cells(A, "E")
-                Cred_KWH = P4.Cells(A, "F")
-            End If
         End If
     Next A
-    P5.Cells(Laux, "D") = Valor_kwh
-    P5.Cells(Laux, "E") = Cred_KWH
+    
     
     'Colocar em ordem decrescente
     Dim Tabela As Range
@@ -374,4 +380,11 @@ Private Sub CalculoGeracao()
     
     rtTotal = Format(Valor, "#,##0")
     RT_CreditoTotal = Format(Cred, "#,##0")
+End Sub
+
+Private Sub UserForm_QueryClose(Cancel As Integer, CloseMode As Integer)
+    If CloseMode = vbFormControlMenu Then
+        P1.btProducao.BackColor = &H8000000F
+        P1.btProducao.ForeColor = RGB(0, 0, 0)
+    End If
 End Sub

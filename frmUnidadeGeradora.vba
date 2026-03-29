@@ -85,8 +85,18 @@ Private Sub btRemover_Click()
 End Sub
 
 Private Sub btSair_Click()
+    P1.btGeradora.BackColor = &H8000000F
+    P1.btGeradora.ForeColor = RGB(0, 0, 0)
     Unload Me
 End Sub
+
+Private Sub UserForm_QueryClose(Cancel As Integer, CloseMode As Integer)
+    If CloseMode = vbFormControlMenu Then
+        P1.btGeradora.BackColor = &H8000000F
+        P1.btGeradora.ForeColor = RGB(0, 0, 0)
+    End If
+End Sub
+
 
 Private Sub lvUnidadeGeradora_Click()
     'UC
@@ -143,6 +153,14 @@ Private Sub UserForm_Initialize()
     End With
     
     AbastecerLista
+    
+    P1.btGeradora.BackColor = RGB(0, 0, 240)
+    P1.btGeradora.ForeColor = vbWhite
+    
+    Me.StartUpPosition = 0 ' Define como manual
+    Me.Top = 130 ' Distância do topo
+    Me.Left = 180 ' Distância da esquerda
+    
     
 End Sub
 

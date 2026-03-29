@@ -367,6 +367,8 @@ Private Sub btLimpar_Click()
 End Sub
 
 Private Sub btSair_Click()
+    P1.btConsumo.BackColor = &H8000000F
+    P1.btConsumo.ForeColor = RGB(0, 0, 0)
     Unload Me
 End Sub
 
@@ -425,7 +427,7 @@ Private Sub cbUnidadeGeradora_Change()
                     Vl1 = Left(rtValorGerado, Qtaux - 2) * P6.Cells(A, "C") / 100
                     rtCreditoEstimado01 = Format(Vl1, "#,##0")
                     rtCreditoEstimado01.BackColor = RGB(216, 253, 130)
-                    Vkwh01 = txtkwh
+                    Vkwh01 = txtKwh
                     CM01 = P6.Cells(A, "H")
                     RATEIO01 = P6.Cells(A, "C")
                     If B = N Then
@@ -439,7 +441,7 @@ Private Sub cbUnidadeGeradora_Change()
                     Vl1 = Left(rtValorGerado, Qtaux - 2) * P6.Cells(A, "C") / 100
                     rtCreditoEstimado02 = Format(Vl1, "#,##0")
                     rtCreditoEstimado02.BackColor = RGB(216, 253, 130)
-                    Vkwh02 = txtkwh
+                    Vkwh02 = txtKwh
                     Mostrar_2
                     CM02 = P6.Cells(A, "H")
                     RATEIO02 = P6.Cells(A, "C")
@@ -454,7 +456,7 @@ Private Sub cbUnidadeGeradora_Change()
                     Vl1 = Left(rtValorGerado, Qtaux - 2) * P6.Cells(A, "C") / 100
                     rtCreditoEstimado03 = Format(Vl1, "#,##0")
                     rtCreditoEstimado03.BackColor = RGB(216, 253, 130)
-                    Vkwh03 = txtkwh
+                    Vkwh03 = txtKwh
                     Mostrar_3
                     CM03 = P6.Cells(A, "H")
                     RATEIO03 = P6.Cells(A, "C")
@@ -469,7 +471,7 @@ Private Sub cbUnidadeGeradora_Change()
                     Vl1 = Left(rtValorGerado, Qtaux - 2) * P6.Cells(A, "C") / 100
                     rtCreditoEstimado04 = Format(Vl1, "#,##0")
                     rtCreditoEstimado04.BackColor = RGB(216, 253, 130)
-                    Vkwh04 = txtkwh
+                    Vkwh04 = txtKwh
                     Mostrar_4
                     CM04 = P6.Cells(A, "H")
                     RATEIO04 = P6.Cells(A, "C")
@@ -484,7 +486,7 @@ Private Sub cbUnidadeGeradora_Change()
                     Vl1 = Left(rtValorGerado, Qtaux - 2) * P6.Cells(A, "C") / 100
                     rtCreditoEstimado05 = Format(Vl1, "#,##0")
                     rtCreditoEstimado05.BackColor = RGB(216, 253, 130)
-                    Vkwh05 = txtkwh
+                    Vkwh05 = txtKwh
                     Mostrar_5
                     CM05 = P6.Cells(A, "H")
                     RATEIO05 = P6.Cells(A, "C")
@@ -499,7 +501,7 @@ Private Sub cbUnidadeGeradora_Change()
                     Vl1 = Left(rtValorGerado, Qtaux - 2) * P6.Cells(A, "C") / 100
                     rtCreditoEstimado06 = Format(Vl1, "#,##0")
                     rtCreditoEstimado06.BackColor = RGB(216, 253, 130)
-                    Vkwh06 = txtkwh
+                    Vkwh06 = txtKwh
                     Mostrar_6
                     CM06 = P6.Cells(A, "H")
                     RATEIO06 = P6.Cells(A, "C")
@@ -514,7 +516,7 @@ Private Sub cbUnidadeGeradora_Change()
                     Vl1 = Left(rtValorGerado, Qtaux - 2) * P6.Cells(A, "C") / 100
                     rtCreditoEstimado07 = Format(Vl1, "#,##0")
                     rtCreditoEstimado07.BackColor = RGB(216, 253, 130)
-                    Vkwh07 = txtkwh
+                    Vkwh07 = txtKwh
                     Mostrar_7
                     CM07 = P6.Cells(A, "H")
                     RATEIO07 = P6.Cells(A, "C")
@@ -526,7 +528,7 @@ Private Sub cbUnidadeGeradora_Change()
                     Vl1 = Left(rtValorGerado, Qtaux - 2) * P6.Cells(A, "C") / 100
                     rtCreditoEstimado08 = Format(Vl1, "#,##0")
                     rtCreditoEstimado08.BackColor = RGB(216, 253, 130)
-                    Vkwh08 = txtkwh
+                    Vkwh08 = txtKwh
                     Mostrar_8
                     CM08 = P6.Cells(A, "H")
                     RATEIO08 = P6.Cells(A, "C")
@@ -538,7 +540,7 @@ Private Sub cbUnidadeGeradora_Change()
                     Vl1 = Left(rtValorGerado, Qtaux - 2) * P6.Cells(A, "C") / 100
                     rtCreditoEstimado09 = Format(Vl1, "#,##0")
                     rtCreditoEstimado09.BackColor = RGB(216, 253, 130)
-                    Vkwh09 = txtkwh
+                    Vkwh09 = txtKwh
                     Mostrar_9
                     CM09 = P6.Cells(A, "H")
                     RATEIO09 = P6.Cells(A, "C")
@@ -550,7 +552,7 @@ Private Sub cbUnidadeGeradora_Change()
                     Vl1 = Left(rtValorGerado, Qtaux - 2) * P6.Cells(A, "C") / 100
                     rtCreditoEstimado10 = Format(Vl1, "#,##0")
                     rtCreditoEstimado10.BackColor = RGB(216, 253, 130)
-                    Vkwh10 = txtkwh
+                    Vkwh10 = txtKwh
                     Mostrar_10
                     CM10 = P6.Cells(A, "H")
                     RATEIO10 = P6.Cells(A, "C")
@@ -1124,8 +1126,8 @@ Private Sub txtCreditoGeracaoSolar10_AfterUpdate()
 End Sub
 
 Private Sub txtkwh_AfterUpdate()
-    If P4.Cells(2, 10).Value <> CDbl(txtkwh) Then
-        P4.Cells(2, 10) = CDbl(txtkwh)
+    If P4.Cells(2, 10).Value <> CDbl(txtKwh) Then
+        P4.Cells(2, 10) = CDbl(txtKwh)
     End If
 End Sub
 
@@ -1269,7 +1271,7 @@ Private Sub UserForm_Initialize()
     Dim Laux        As Long
     P0.AutoFilterMode = False
     
-    txtkwh = Format(P4.Cells(2, "Q"), "0.000")
+    txtKwh = Format(P4.Cells(2, "Q"), "0.000")
     
     'Abastecer Combobox
     L = P2.Cells(P2.Rows.Count, 1).End(xlUp).Row
@@ -1300,6 +1302,13 @@ Private Sub UserForm_Initialize()
         cbPeriodoRelatorio.AddItem (P5.Cells(A, 1))
     Next A
     cbPeriodoRelatorio = P5.Cells(2, 1)
+    
+    P1.btConsumo.BackColor = RGB(0, 0, 240)
+    P1.btConsumo.ForeColor = vbWhite
+    
+    Me.StartUpPosition = 0 ' Define como manual
+    Me.Top = 130 ' Distância do topo
+    Me.Left = 180 ' Distância da esquerda
     
     Exit Sub
     
@@ -2416,4 +2425,11 @@ Private Sub ProcuraLinhaParaAlterar(AN As String, M1 As String, UG As String, UC
             Exit For
         End If
     Next B
+End Sub
+
+Private Sub UserForm_QueryClose(Cancel As Integer, CloseMode As Integer)
+    If CloseMode = vbFormControlMenu Then
+        P1.btConsumo.BackColor = &H8000000F
+        P1.btConsumo.ForeColor = RGB(0, 0, 0)
+    End If
 End Sub
